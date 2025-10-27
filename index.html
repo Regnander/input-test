@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Input Test</title>
+</head>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    div.main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    div.row:nth-of-type(even) {
+        background: rgba(211, 211, 211, 0.5)
+    }
+
+    div.row {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 2px;
+    }
+
+    div.col {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 5px 0;
+    }
+</style>
+
+<body>
+</body>
+
+<script>
+    let array = []
+
+    for (let i = 1; i <= 30; i++) {
+        array.push('<div class=row>')
+        array.push(`<div class=col>
+            <label>${i}px</label>
+            <input
+                id="${i}px"
+                type=text
+                style="font-size: ${i}px;"
+                placeholder="Flygande bäckasiner söka hwila på mjuka tuvor"
+            >
+            </div>`)
+        array.push(`<div class=col>
+            <label>${i}pt</label>
+            <input
+                id="${i}pt"
+                type=text
+                style="font-size: ${i}pt;"
+                placeholder="Flygande bäckasiner söka hwila på mjuka tuvor"
+            >
+            </div>`)
+        array.push('</div>')
+    }
+
+    document.body.innerHTML = '<div class=main>' + array.join('') + '</div>'
+</script>
+
+</html>
